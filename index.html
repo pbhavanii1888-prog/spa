@@ -176,7 +176,9 @@
 
   /* ---------- PHILOSOPHY ---------- */
   .philosophy{ padding:110px 0 90px; }
-  .philosophy .wrap{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;}
+  .phil-heading{ text-align:center; max-width:640px; margin:0 auto 56px; }
+  .phil-heading h2{ max-width:none; margin:0 auto; }
+  .phil-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;}
   .collage{ position:relative; min-height:460px; padding:20px 24px 24px 34px; }
   .photo-frame{ overflow:hidden; }
   .photo-frame.big{
@@ -370,38 +372,74 @@
   footer{ background:var(--forest-deep); color:rgba(255,255,255,0.6); padding:50px 0; text-align:center; font-size:0.85rem;}
   footer .logo{ color:#fff; margin-bottom:10px; justify-content:center; }
 
+  /* ---------- MOBILE NAV TOGGLE ---------- */
+  .nav-toggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:38px; height:38px; background:transparent; border:none; cursor:pointer;
+    padding:0; flex-shrink:0;
+  }
+  .nav-toggle span{
+    display:block; width:100%; height:2px; background:#fff; border-radius:2px;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .nav-links-mobile{
+    display:none; list-style:none; flex-direction:column;
+    background:rgba(33,23,20,0.98); backdrop-filter:blur(8px);
+    padding:8px 32px 24px;
+  }
+  .nav-links-mobile li{ border-top:1px solid rgba(255,255,255,0.12); }
+  .nav-links-mobile a{
+    color:#fff; display:block; padding:14px 0; font-size:0.98rem; font-weight:500;
+  }
+  .nav-links-mobile.open{ display:flex; }
+
   @media (max-width: 860px){
     .nav-links{ display:none; }
-    .philosophy .wrap, .tailored .grid, .faq .wrap{ grid-template-columns:1fr; }
+    .desktop-only-btn{ display:none; }
+    .nav-toggle{ display:flex; }
+    nav{ padding:16px 20px; }
+    .tailored .grid, .faq .wrap{ grid-template-columns:1fr; }
     .info-strip{ grid-template-columns:1fr; }
     .info-strip div{ border-right:none; border-bottom:1px solid rgba(255,255,255,0.18);}
     .test-grid{ grid-template-columns:1fr; }
-    .collage{ padding:56px 0 0 0; }
-    .collage .photo-frame.small{ position:static; width:100%; margin-top:16px; }
-    .quatrefoil{ right:6%; }
+
+    /* Philosophy section: heading first, then photo, then details */
+    .phil-heading{ margin-bottom:32px; text-align:left; max-width:100%; }
+    .phil-grid{
+      display:flex; flex-direction:column; gap:0; align-items:stretch;
+    }
+    .collage{ order:1; width:100%; }
+    .phil-text{ order:2; margin-top:40px; width:100%; }
+    .collage{
+      min-height:0; padding:0 0 30px 0;
+    }
+    .collage .photo-frame.big{
+      position:static; width:100%; height:280px; margin:0;
+    }
+    .collage .photo-frame.small{
+      position:static; width:100%; height:240px; margin-top:16px;
+    }
+    .badge{ top:16px; left:16px; }
+    .quatrefoil{ top:264px; right:24px; bottom:auto; }
+
     .tailored .photo .thumb{ display:none; }
     .tailored .content h2{ white-space:normal; font-size:1.7rem; }
     .services h2{ white-space:normal; font-size:1.8rem; }
     .care-head{ flex-direction:column; }
+    .hero-inner{ padding:96px 20px 0; }
+    .hero p{ max-width:100%; }
+    .wrap{ padding:0 20px; }
+  }
+
+  @media (max-width: 480px){
+    .hero-inner{ padding:88px 16px 0; }
+    .info-strip div{ padding:16px 6px; }
   }
 
   /* ===================== PREMIUM ENHANCEMENTS ===================== */
-
-  /* Custom cursor */
-  body{ cursor:none; }
-  .cursor-ring, .cursor-dot{
-    position:fixed; top:0; left:0; z-index:10000;
-    pointer-events:none; border-radius:50%;
-    transform:translate(-50%,-50%);
-    transition:width .2s ease, height .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
-  }
-  .cursor-ring{ width:34px; height:34px; border:1.5px solid rgba(217,113,60,0.85); }
-  .cursor-dot{ width:6px; height:6px; background:var(--clay); }
-  .cursor-ring.hovering{ width:56px; height:56px; background:rgba(217,113,60,0.12); }
-  @media (hover:none), (max-width:860px){
-    .cursor-ring, .cursor-dot{ display:none; }
-    body{ cursor:auto; }
-  }
 
   /* Scroll progress bar */
   .scroll-progress{
@@ -615,15 +653,6 @@
 
   /* ===================== ROUND 2: DEPTH, GLOW, MICRO-DETAILS ===================== */
 
-  /* Hero: mouse-follow glow + slow background zoom */
-  .hero-glow{
-    position:absolute; width:440px; height:440px; border-radius:50%;
-    background:radial-gradient(circle, rgba(217,113,60,0.32), transparent 70%);
-    pointer-events:none; z-index:1; transform:translate(-50%,-50%);
-    opacity:0; transition:opacity .4s ease; filter:blur(6px);
-  }
-  .hero:hover .hero-glow{ opacity:1; }
-
   /* Card border glow on hover */
   .service-card:hover{ box-shadow:0 26px 50px rgba(0,0,0,0.22), 0 0 0 2px rgba(217,113,60,0.35); }
   .service-card .icon{ transition:transform .4s ease; }
@@ -702,12 +731,23 @@
       <li><a href="#contact">Contact</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#" class="btn btn-clay">Book A Free Call</a>
+    <a href="#" class="btn btn-clay desktop-only-btn">Book A Free Call</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <ul class="nav-links-mobile" id="navLinksMobile">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#philosophy">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#" class="btn btn-clay" style="margin-top:8px; display:inline-flex;">Book A Free Call</a></li>
+  </ul>
 </header>
 
 <section class="hero">
-  <div class="hero-glow" id="heroGlow"></div>
   <div class="hero-inner">
     <div class="stars fade-up" style="animation-delay:.1s">★★★★★ <span>Trusted by <span class="count-num" data-target="1800">0</span>+ Guests</span></div>
     <h1 class="fade-up" style="animation-delay:.35s">Spa & Wellness for the Mind, Body & Spirit</h1>
@@ -726,30 +766,34 @@
 <section class="philosophy" id="philosophy">
   <div class="deco-shape" style="width:280px;height:280px;background:radial-gradient(circle,var(--clay),transparent 70%);top:-70px;left:-90px;"></div>
   <div class="wrap">
-    <div class="collage reveal-left">
-      <div class="photo-frame big"><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&w=700&h=1000&q=70" alt="Studio interior"></div>
-      <div class="photo-frame small"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=500&h=750&q=70" alt="Therapist preparing treatment"></div>
-      <div class="badge"><span class="count-num" data-target="7">0</span>+<strong style="font-size:1.4rem;">Yrs</strong>Experience</div>
-      <div class="quatrefoil">✦</div>
-    </div>
-    <div class="reveal-right">
+    <div class="phil-heading anim-fade-up">
       <span class="eyebrow">Our Philosophy</span>
       <h2>Rooted in Nature. Perfected with Care.</h2>
-      <p class="lead">Every ritual at Solène blends time-tested botanical therapies with modern bodywork — tailored to what your body actually needs, not a fixed menu.</p>
-      <ul class="checklist">
-        <li>Treatments personalized during a short intake, every visit</li>
-        <li>Plant-based, cruelty-free products sourced from small growers</li>
-        <li>Therapists certified in advanced myofascial & thermal techniques</li>
-      </ul>
-      <div class="help-row">
-        <div class="left">
-          <div class="phone-icon">☏</div>
-          <div>
-            <div class="label">Need Help?</div>
-            <div class="phone">+1 234 567 890</div>
+    </div>
+    <div class="phil-grid">
+      <div class="collage reveal-left">
+        <div class="photo-frame big"><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&w=700&h=1000&q=70" alt="Studio interior"></div>
+        <div class="photo-frame small"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=500&h=750&q=70" alt="Therapist preparing treatment"></div>
+        <div class="badge"><span class="count-num" data-target="7">0</span>+<strong style="font-size:1.4rem;">Yrs</strong>Experience</div>
+        <div class="quatrefoil">✦</div>
+      </div>
+      <div class="reveal-right phil-text">
+        <p class="lead">Every ritual at Solène blends time-tested botanical therapies with modern bodywork — tailored to what your body actually needs, not a fixed menu.</p>
+        <ul class="checklist">
+          <li>Treatments personalized during a short intake, every visit</li>
+          <li>Plant-based, cruelty-free products sourced from small growers</li>
+          <li>Therapists certified in advanced myofascial & thermal techniques</li>
+        </ul>
+        <div class="help-row">
+          <div class="left">
+            <div class="phone-icon">☏</div>
+            <div>
+              <div class="label">Need Help?</div>
+              <div class="phone">+1 234 567 890</div>
+            </div>
           </div>
+          <a href="#services" class="btn btn-clay">View Services →</a>
         </div>
-        <a href="#services" class="btn btn-clay">View Services →</a>
       </div>
     </div>
   </div>
@@ -1159,25 +1203,6 @@
     observer.observe(heading);
   })();
 
-  // ---- 3D tilt on testimonial cards ----
-  (function(){
-    const cards = document.querySelectorAll('.test-card');
-    cards.forEach(card => {
-      card.style.transition = 'transform .25s ease, box-shadow .25s ease';
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
-        card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
-        card.style.boxShadow = 'none';
-      });
-    });
-  })();
-
   (function(){
     const viewport = document.querySelector('.marquee-viewport');
     const track = document.querySelector('.service-track');
@@ -1248,25 +1273,22 @@
     requestAnimationFrame(raf);
   })();
 
-  // ---- Custom cursor (ring + dot) ----
+  // ---- Mobile nav toggle ----
   (function(){
-    if(window.matchMedia('(hover: none)').matches) return;
-    const ring = document.createElement('div'); ring.className = 'cursor-ring';
-    const dot = document.createElement('div'); dot.className = 'cursor-dot';
-    document.body.appendChild(ring); document.body.appendChild(dot);
-    let rx = 0, ry = 0, mx = 0, my = 0;
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    const btn = document.getElementById('navToggle');
+    const menu = document.getElementById('navLinksMobile');
+    if(!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
-    (function loop(){
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll('a, button, .btn, .service-card, .faq-q, .test-card').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
     });
   })();
 
@@ -1348,31 +1370,6 @@
       i = (i + 1) % cards.length;
       cards[i].classList.add('spotlight');
     }, 3000);
-  })();
-
-  // ---- Hero mouse-follow glow ----
-  (function(){
-    const hero = document.querySelector('.hero');
-    const glow = document.getElementById('heroGlow');
-    if(!hero || !glow) return;
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      glow.style.left = (e.clientX - r.left) + 'px';
-      glow.style.top = (e.clientY - r.top) + 'px';
-    });
-  })();
-
-  // ---- Magnetic buttons ----
-  (function(){
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        btn.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
   })();
 
   // ---- Auto-stagger repeated cards with scroll-reveal classes ----
